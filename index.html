@@ -3,7 +3,7 @@
 <html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashboard SK Pembagian Tugas Pengawas</title><meta name="theme-color" content="#1d5fd1">
-<style>
+<style>[hidden]{display:none!important}
 :root{--bg:#f5f6f8;--sf:#fff;--tx:#1d2330;--mu:#667085;--bd:#dde1e8;--ac:#1d5fd1;--ac2:#e8f0fd;--ok:#157347;--no:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171d;--sf:#1e222b;--tx:#e8eaef;--mu:#98a1b3;--bd:#333948;--ac:#6ea2ff;--ac2:#1f2b45;--ok:#5fd39a;--no:#ff8a80}}
 :root[data-theme=dark]{--bg:#14171d;--sf:#1e222b;--tx:#e8eaef;--mu:#98a1b3;--bd:#333948;--ac:#6ea2ff;--ac2:#1f2b45;--ok:#5fd39a;--no:#ff8a80}
@@ -116,6 +116,11 @@ function pengawasView(){
  $("sk").innerHTML="";
  const uc=$("uk").closest(".card");if(uc)$("f").appendChild(uc);
  $("s").hidden=true;$("f").hidden=false;
+ const u=auth.currentUser,em=(u&&u.email)||"";
+ $("pemw").hidden=true;
+ const kw=document.createElement("div");kw.id="emk";kw.innerHTML='<label>Email akun Anda</label><input type="text" id="emkv" readonly>';
+ $("pemw").parentNode.insertBefore(kw,$("pemw"));$("emkv").value=em;
+ if(!$("nama").value)$("nama").value=(u&&u.displayName)||"";
 }
 function taken(){const t={};for(const[id,d]of Object.entries(vis()))if(id!==cur&&id!==py&&!(px!=null&&d.x===px))(d.s||[]).forEach(n=>t[n]=d.nama);return t}
 $("ch").innerHTML=["Semua","TK","SD","SMP","Lainnya"].map(c=>`<span class="chip${c=="Semua"?" on":""}">${c}</span>`).join("");
